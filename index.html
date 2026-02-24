@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Brain Reactor Ultra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+  --bg: #020617;
+  --card: rgba(15, 23, 42, 0.55);
+  --accent: #38bdf8;
+  --success: #22c55e;
+  --error: #f43f5e;
+  --gold: #fbbf24;
+}
+
+* { box-sizing: border-box; }
+
+body { 
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  min-height: 100vh;
+  overflow: hidden;
+
+  background:
+    linear-gradient(rgba(2,6,23,0.82), rgba(2,6,23,0.92)),
+    url("neural-bg.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  animation: bgMove 20s ease-in-out infinite;
+}
+
+@keyframes bgMove {
+  0% { background-position: center 0px; }
+  50% { background-position: center -40px; }
+  100% { background-position: center 0px; }
+}
+
+.container { 
+  width: 90%; 
+  max-width: 420px; 
+  text-align: center; 
+  background: var(--card);
+  padding: 2.5rem 1.5rem; 
+  border-radius: 32px; 
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(56,189,248,0.25);
+  z-index: 10; 
+  position: relative;
+  box-shadow: 0 0 60px rgba(56,189,248,0.18);
+}
+
+.logo-box {
+  width: 80px; height: 80px; margin: 0 auto 20px;
+  background: var(--accent); border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; 
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.6);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse { 
+  0%, 100% { transform: scale(1); } 
+  50% { transform: scale(1.08); } 
+}
+
+h1 { 
+  font-size: 2.2rem; 
+  margin: 0; 
+  font-weight: 800; 
+  letter-spacing: -1px; 
+  background: linear-gradient(to bottom, #fff, #94a3b8); 
+  -webkit-background-clip: text; 
+  -webkit-text-fill-color: transparent; 
+}
+
+.btn-group { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 12px; 
+  margin-top: 30px; 
+}
+
+button { 
+  padding: 16px; 
+  font-size: 16px; 
+  font-weight: 700; 
+  border: none; 
+  border-radius: 16px; 
+  cursor: pointer; 
+  transition: all 0.2s ease; 
+  background: var(--accent); 
+  color: var(--bg);
+}
+
+button:hover { 
+  transform: translateY(-2px); 
+  filter: brightness(1.1); 
+}
+
+button:active { 
+  transform: translateY(0); 
+}
+
+.option-btn { 
+  background: rgba(255,255,255,0.05); 
+  color: white; 
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 20px; 
+  padding: 22px;
+}
+
+.progress-bar { 
+  height: 6px; 
+  background: rgba(0,0,0,0.3); 
+  border-radius: 10px; 
+  margin: 20px 0; 
+  overflow: hidden; 
+}
+
+.fill { 
+  height: 100%; 
+  width: 100%; 
+  background: var(--accent); 
+  transition: width 0.05s linear; 
+}
+
+.task { 
+  font-size: 38px; 
+  font-weight: 800; 
+  min-height: 120px; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: center; 
+  line-height: 1.2; 
+}
+
+.shake { animation: shake 0.3s ease-in-out; }
+
+@keyframes shake { 
+  0%, 100% { transform: translateX(0); } 
+  25% { transform: translateX(-10px); } 
+  75% { transform: translateX(10px); } 
+}
+
+.hidden { display: none !important; }
+
+#scoreDisplay { transition: all 0.3s; }
+
+.streak-fire { 
+  color: var(--gold); 
+  font-weight: 900; 
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.5); 
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="logo-box">🧠</div>
+  <h1>BRAIN REACTOR</h1>
+  <p style="color: #94a3b8; font-size: 14px; margin-top: 8px;">
+    Quantum Cognitive Testing
+  </p>
+
+  <div class="btn-group">
+    <button>SOLO BLITZ</button>
+    <button style="background:transparent; color:var(--accent); border:2px solid var(--accent);">
+      FRIEND VS MODE
+    </button>
+  </div>
+</div>
+
+</body>
+</html>
